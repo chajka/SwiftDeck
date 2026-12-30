@@ -21,6 +21,10 @@ private let ProUnavailableObserverScript = """
 		}
 
 		const text = document.body?.innerText ?? "";
+		const subscribeButtonIsVisible = Array.from(document.querySelectorAll("a, button, [role=button]")).some((element) => {
+			const label = (element.innerText || element.getAttribute("aria-label") || "").trim();
+			return label.includes("今すぐサブスクライブ") || /subscribe now/i.test(label);
+		});
 		const mentionsXPro = text.includes("X Pro");
 		const asksForUpgrade =
 			text.includes("プランをアップグレード") ||
