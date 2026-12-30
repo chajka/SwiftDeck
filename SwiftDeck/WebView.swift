@@ -32,7 +32,7 @@ private let ProUnavailableObserverScript = """
 			/upgrade (?:your )?plan/i.test(text) ||
 			/upgrade to (?:x )?premium\\+/i.test(text);
 
-		if (mentionsXPro && asksForUpgrade) {
+		if (subscribeButtonIsVisible || (mentionsXPro && asksForUpgrade)) {
 			didNotify = true;
 			window.webkit.messageHandlers.swiftDeckProUnavailable.postMessage(location.href);
 		}
