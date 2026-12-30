@@ -21,6 +21,10 @@ private let ProUnavailableObserverScript = """
 		}
 
 		const text = document.body?.innerText ?? "";
+		const subscribeButtonIsVisible = Array.from(document.querySelectorAll("a, button, [role=button]")).some((element) => {
+			const label = (element.innerText || element.getAttribute("aria-label") || "").trim();
+			return label.includes("今すぐサブスクライブ") || /subscribe now/i.test(label);
+		});
 		const mentionsXPro = text.includes("X Pro");
 		const asksForUpgrade =
 			text.includes("プランをアップグレード") ||
@@ -28,7 +32,7 @@ private let ProUnavailableObserverScript = """
 			/upgrade (?:your )?plan/i.test(text) ||
 			/upgrade to (?:x )?premium\\+/i.test(text);
 
-		if (mentionsXPro && asksForUpgrade) {
+		if (subscribeButtonIsVisible || (mentionsXPro && asksForUpgrade)) {
 			didNotify = true;
 			window.webkit.messageHandlers.swiftDeckProUnavailable.postMessage(location.href);
 		}
